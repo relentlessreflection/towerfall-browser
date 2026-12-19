@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk">
+	<Import Project="..\Facade.props" />
+	<PropertyGroup>
+		<AssemblyName>Microsoft.Xna.Framework.Game</AssemblyName>
+	</PropertyGroup>
+	<ItemGroup>
+		<Compile Include="Facade.cs" />
+	</ItemGroup>
+</Project>

@@ -64,6 +64,16 @@
 		<ProjectReference Include="..\vendor\FNA\FNA.Core.csproj" />
 		<!-- Not used by the host itself; published so the game's Steamworks.NET reference binds to it. -->
 		<ProjectReference Include="Steamworks.NET\Steamworks.NET.csproj" />
+		<!-- FNA's XNA 4.0 ABI facades (type forwarders to FNA): the Windows Steam TowerFall.exe
+		     references Microsoft.Xna.Framework.Game etc., and the runtime binds those names to
+		     these assemblies. Published so they load from _framework/ like FNA. -->
+		<ProjectReference Include="XnaAbi\Microsoft.Xna.Framework\Microsoft.Xna.Framework.csproj" />
+		<ProjectReference Include="XnaAbi\Microsoft.Xna.Framework.Game\Microsoft.Xna.Framework.Game.csproj" />
+		<ProjectReference Include="XnaAbi\Microsoft.Xna.Framework.Graphics\Microsoft.Xna.Framework.Graphics.csproj" />
+		<ProjectReference Include="XnaAbi\Microsoft.Xna.Framework.Input.Touch\Microsoft.Xna.Framework.Input.Touch.csproj" />
+		<ProjectReference Include="XnaAbi\Microsoft.Xna.Framework.Storage\Microsoft.Xna.Framework.Storage.csproj" />
+		<ProjectReference Include="XnaAbi\Microsoft.Xna.Framework.Video\Microsoft.Xna.Framework.Video.csproj" />
+		<ProjectReference Include="XnaAbi\Microsoft.Xna.Framework.Xact\Microsoft.Xna.Framework.Xact.csproj" />
 	</ItemGroup>
 	<!-- Patched Mono runtime pack (tools/fetch-runtime.sh): MonoMod's WebAssembly detours, which
 	     Harmony-based FortRise mods need, rely on its interpreter changes. -->

@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk">
+	<Import Project="..\Facade.props" />
+	<PropertyGroup>
+		<AssemblyName>Microsoft.Xna.Framework.Xact</AssemblyName>
+	</PropertyGroup>
+	<ItemGroup>
+		<Compile Include="$(FnaDir)\abi\Microsoft.Xna.Framework.Xact.cs" Link="Facade.cs" />
+	</ItemGroup>
+</Project>

@@ -1,0 +1,21 @@
+<Project>
+	<!-- FNA ships XNA 4.0 ABI facades (vendor/FNA/abi): assemblies named like the XNA
+	     assemblies, each only forwarding its types to FNA.dll. Windows TowerFall.exe references
+	     Microsoft.Xna.Framework.Game etc. (version 4.0.0.0); without these the .NET runtime
+	     cannot bind those references to FNA. Built and published with the app so the published
+	     site resolves them from _framework/ like FNA and Steamworks.NET. -->
+	<PropertyGroup>
+		<TargetFramework>net10.0</TargetFramework>
+		<!-- The facade sources carry [assembly: AssemblyVersion("4.0.0.0")] themselves. -->
+		<GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+		<EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+		<Nullable>disable</Nullable>
+		<ImplicitUsings>disable</ImplicitUsings>
+		<NoWarn>$(NoWarn);CS8019;CS8021;CA2255</NoWarn>
+		<FnaDir Condition="'$(FnaDir)' == ''">$(MSBuildThisFileDirectory)..\..\vendor\FNA</FnaDir>
+	</PropertyGroup>
+	<ItemGroup>
+		<!-- Compile against FNA; the app already publishes FNA.dll once. -->
+		<ProjectReference Include="$(FnaDir)\FNA.Core.csproj" Private="false" />
+	</ItemGroup>
+</Project>
